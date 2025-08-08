@@ -13,18 +13,35 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+
+    </style>
 
 </head>
 
-<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+<body class="bg-gray-900 text-white flex flex-col min-h-screen transition-colors duration-500 ease-in-out">
 
-    <div
-        class="w-full max-w-2xl mx-auto bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 sm:p-8 border border-gray-700">
+    <!-- Header fixo com botão de tema -->
+    <header class="w-full bg-gray-800/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-700 flex items-center justify-between px-4 sm:px-8 py-3 fixed top-0 left-0 z-50">
+        <div class="flex items-center gap-2">
+            <svg class="w-7 h-7 text-cyan-400" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path d="M12 6.5A5.5 5.5 0 1 0 17.5 12 5.51 5.51 0 0 0 12 6.5zm0 9A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z"/></svg>
+            <span class="font-bold text-lg text-cyan-400">LM Cripto Tracker</span>
+        </div>
+        <button id="theme-toggle" class="flex items-center gap-2 bg-gray-700 text-white dark:bg-gray-700 dark:text-white bg-white text-gray-900 border border-gray-400 dark:border-gray-700 rounded-full px-4 py-2 shadow transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400" aria-label="Alternar tema">
+            <span id="theme-toggle-icon"></span>
+            <span id="theme-toggle-text" class="hidden sm:inline"></span>
+        </button>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center p-4 pt-24">
+        <div
+            class="w-full max-w-2xl mx-auto bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 sm:p-8 border border-gray-700">
         <!-- Cabeçalho -->
-        <div class="text-center mb-8">
-            <h1 class="text-3xl sm:text-4xl font-bold text-cyan-400">Cripto Tracker</h1>
-            <p class="text-gray-400 mt-2">Valores e variação (24h) atualizados em tempo real</p>
+        <div class="text-center mb-8 mt-2">
+            <h1 class="text-3xl sm:text-4xl font-bold text-cyan-400">LM Cripto Tracker</h1>
+            <p id="subtitle-info" class="text-gray-400 mt-2 transition-colors duration-500">Valores e variação (24h) atualizados em tempo real</p>
         </div>
 
         <!-- Container dos Cards -->
@@ -80,11 +97,46 @@
 
         <!-- Rodapé com informações de atualização -->
         <div class="text-center mt-8">
-            <p id="last-updated" class="text-sm text-gray-500">Buscando dados...</p>
+            <p id="last-updated" class="text-sm text-white">Buscando dados...</p>
         </div>
-    </div>
 
-    <script src="./assets/js/script.js"></script>
+        </div>
+    </main>
+
+    <footer class="w-full bg-gray-800/80 dark:bg-gray-900/80 border-t border-gray-700 text-gray-400 text-center py-4 mt-auto transition-colors duration-500">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+            <span>&copy; 2025 LM Cripto Tracker</span>
+            <span class="hidden sm:inline">|</span>
+            <span>Desenvolvido por <a href="https://github.com/LucasLM1" class="text-cyan-400 hover:underline" target="_blank" rel="noopener">LucasLM1</a></span>
+        </div>
+    </footer>
+
+        <script src="./assets/js/script.js"></script>
+        <script>
+        // Troca a cor do subtítulo conforme o tema
+        function updateSubtitleTheme(theme) {
+            const subtitle = document.getElementById('subtitle-info');
+            if (!subtitle) return;
+            if (theme === 'light') {
+                subtitle.classList.remove('text-gray-400');
+                subtitle.classList.add('text-white');
+            } else {
+                subtitle.classList.remove('text-gray-800');
+                subtitle.classList.add('text-gray-400');
+            }
+        }
+        // Integrar com o tema já existente
+        const _oldSetTheme = window.setTheme;
+        window.setTheme = function(theme) {
+            _oldSetTheme(theme);
+            updateSubtitleTheme(theme);
+        };
+        // Inicializa corretamente ao carregar
+        document.addEventListener('DOMContentLoaded', function () {
+            const theme = localStorage.getItem('theme') || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            updateSubtitleTheme(theme);
+        });
+        </script>
 </body>
 
 </html>

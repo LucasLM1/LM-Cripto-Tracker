@@ -67,3 +67,48 @@ async function fetchPrices() {
 // Executa a função ao carregar a página e a cada 15 segundos
 fetchPrices();
 setInterval(fetchPrices, UPDATE_INTERVAL);
+
+// Função para aplicar o tema salvo ou padrão
+function setTheme(theme) {
+    if (theme === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.body.classList.remove('bg-gray-900', 'text-white');
+        document.body.classList.add('bg-white', 'text-gray-900');
+    } else {
+        document.documentElement.classList.add('dark');
+        document.body.classList.add('bg-gray-900', 'text-white');
+        document.body.classList.remove('bg-white', 'text-gray-900');
+    }
+    localStorage.setItem('theme', theme);
+    updateThemeToggle(theme);
+}
+
+// Atualiza o botão de tema
+function updateThemeToggle(theme) {
+    const icon = document.getElementById('theme-toggle-icon');
+    const text = document.getElementById('theme-toggle-text');
+    if (theme === 'light') {
+        icon.innerHTML = `<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71.71M21 12h-1M4 12H3m16.66 5.66l-.71-.71M4.05 4.05l-.71-.71M12 5a7 7 0 100 14 7 7 0 000-14z'/></svg>`;
+        text.textContent = '☀️';
+    } else {
+        icon.innerHTML = `<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z'/></svg>`;
+        text.textContent = '🌙';
+    }
+}
+
+// Detecta tema salvo ou preferência do sistema
+function getPreferredTheme() {
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+// Inicialização
+document.addEventListener('DOMContentLoaded', function () {
+    const theme = getPreferredTheme();
+    setTheme(theme);
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+        const current = localStorage.getItem('theme') || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+});
